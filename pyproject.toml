@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ruledrift"
+version = "0.1.0"
+description = "Audit CLAUDE.md and AGENTS.md rules against real Claude Code and Codex session logs, and turn broken rules into hard hooks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+  {name = "Valexander7"}
+]
+keywords = [
+  "ai",
+  "agents",
+  "claude-code",
+  "codex",
+  "claude-md",
+  "agents-md",
+  "hooks",
+  "linter",
+  "audit",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+ruledrift = "ruledrift.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Valexander7/ruledrift"
+Repository = "https://github.com/Valexander7/ruledrift"
+Issues = "https://github.com/Valexander7/ruledrift/issues"
+Changelog = "https://github.com/Valexander7/ruledrift/releases"
+
+[tool.setuptools.packages.find]
+where = ["src"]
