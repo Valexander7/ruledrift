@@ -160,8 +160,9 @@ def render_terminal_report(report: AuditReport, color: bool = True) -> str:
     lines.append(p.bold(p.blue("2. RULE OBEDIENCE VS. REALITY")))
     lines.append(p.dim("─" * w))
     if not report.rule_compliance:
+        tip = 'Tip: Add directives like "Use pnpm instead of npm" or .ruledrift.json.'
         lines.append(f"  {p.dim('No explicit command/style rules parsed from instruction files.')}")
-        lines.append(f"  {p.dim('Tip: Add directives like \"Use pnpm instead of npm\" or .ruledrift.json.')}")
+        lines.append(f"  {p.dim(tip)}")
     elif rel.sessions_scanned == 0:
         lines.append(f"  {p.dim(f'Extracted {len(report.rule_compliance)} rule(s), but 0 matching local sessions found.')}")
     else:
