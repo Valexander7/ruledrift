@@ -238,14 +238,22 @@ class TestDemoHooksAndCLI(unittest.TestCase):
             self.assertEqual(saved["theme"], "dark")
 
     def test_generated_hook_executes_and_blocks_real_input(self):
+        import shlex
         import subprocess
         import sys
         rep = run_demo_audit()
         npm_hook = next(h for h in rep.hook_suggestions if h.rule_id == "prefer_pnpm_over_npm")
+        if os.name == "nt":
+            parts = shlex.split(npm_hook.command, posix=True)
+            cmd_arg = [sys.executable, "-c", parts[2]]
+            use_shell = False
+        else:
+            cmd_arg = npm_hook.command
+            use_shell = True
         # Blocked case: npm install -> exit 2 + stderr explanation
         p_block = subprocess.run(
-            npm_hook.command,
-            shell=True,
+            cmd_arg,
+            shell=use_shell,
             input=json.dumps({"tool_input": {"command": "npm install express"}}),
             text=True,
             capture_output=True,
@@ -254,8 +262,8 @@ class TestDemoHooksAndCLI(unittest.TestCase):
         self.assertIn("pnpm", p_block.stderr)
         # Allowed case: pnpm install -> exit 0
         p_ok = subprocess.run(
-            npm_hook.command,
-            shell=True,
+            cmd_arg,
+            shell=use_shell,
             input=json.dumps({"tool_input": {"command": "pnpm install express"}}),
             text=True,
             capture_output=True,
