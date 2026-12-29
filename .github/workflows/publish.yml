@@ -1,0 +1,35 @@
+name: Publish ruledrift 0.1.0 to PyPI
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'Valexander7/ruledrift' && github.ref == 'refs/heads/main' && github.actor == 'Valexander7'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/ruledrift/0.1.0/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch the two reviewed release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir dist
+          cd dist
+          gh release download v0.1.0 --repo Valexander7/ruledrift \
+            --pattern 'ruledrift-0.1.0-py3-none-any.whl' \
+            --pattern 'ruledrift-0.1.0.tar.gz'
+          cat > ../checksums.txt <<'CHECKSUMS'
+          e7f5bc0386dbe74bc0b8a66f6009288a1f8370fa1736086a226d25c1857380c4  ruledrift-0.1.0-py3-none-any.whl
+          20de72967ae5cc9bf8443f5c070447e52872f6b11472b90543b9bf21996bc4b6  ruledrift-0.1.0.tar.gz
+          CHECKSUMS
+          sha256sum -c ../checksums.txt
+      - name: Publish with PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
