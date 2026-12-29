@@ -27,8 +27,8 @@ jobs:
             --pattern 'ruledrift-0.1.0-py3-none-any.whl' \
             --pattern 'ruledrift-0.1.0.tar.gz'
           cat > ../checksums.txt <<'CHECKSUMS'
-          7524bd8b3ed761ad6226f4516c9a5325097439c3e23a18f4d62513eca2313a4e  ruledrift-0.1.0-py3-none-any.whl
-          bb02490a1bd43bcb8cc5833ebf3cfbf2e48fa4ff828ca89b17e21c9fb57317ab  ruledrift-0.1.0.tar.gz
+          333d84a078342dde6b6462d1cb2a169afb986d3504080d2b7443520a0c310b85  ruledrift-0.1.0-py3-none-any.whl
+          c88976f314015591d665ec7e8daf4a71004bf1f63d4179c156d88ee02111ef54  ruledrift-0.1.0.tar.gz
           CHECKSUMS
           sha256sum -c ../checksums.txt
       - name: Publish with PyPI Trusted Publishing
